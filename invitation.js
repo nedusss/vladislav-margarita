@@ -50,7 +50,18 @@ const form = document.querySelector('#rsvp-form');
 const details = document.querySelector('#guest-details');
 const status = document.querySelector('#rsvp-status');
 const key = 'margarita-vladislav:rsvp:2027-01-16';
+const responseKey = `${key}:id`;
+const sheetEndpoint = 'https://script.google.com/macros/s/AKfycbxV8JOfByKBPw3cQS_8g0027YlbhpfKX6WtmN5xypmhzqXjd3O6XpnQnf_elXuUMHpd/exec';
+const submit = form.querySelector('button[type="submit"]');
 const guest = form.elements.namedItem('guest');
+let responseId;
+
+try {
+  responseId = localStorage.getItem(responseKey);
+} catch {
+  // The form can still send an answer while browser storage is unavailable.
+}
+responseId ||= crypto.randomUUID();
 
 function updateAttendance() {
   const attending = form.elements.namedItem('attendance').value === 'yes';
@@ -70,7 +81,9 @@ try {
       else if (typeof value === 'string') control.value = value;
     }
     if (saved.message) form.querySelector('.message').open = true;
-    status.textContent = 'Ваш ответ уже сохранён. Его можно изменить.';
+    status.textContent = saved.id
+      ? 'Ваш ответ уже отправлен. Его можно изменить.'
+      : 'Нажмите «Отправить ответ», чтобы передать его организаторам.';
   }
 } catch {
   // A disabled storage provider or damaged record should leave the form usable.
@@ -83,8 +96,9 @@ form.addEventListener('input', (event) => {
   if (event.target.name === 'attendance') updateAttendance();
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submit.disabled) return;
   const name = guest.value.trim();
   if (!name) {
     guest.setCustomValidity('Пожалуйста, укажите имя.');
@@ -93,12 +107,32 @@ form.addEventListener('submit', (event) => {
   }
 
   const data = new FormData(form);
-  const answer = { ...Object.fromEntries(data), guest: name, drinks: data.getAll('drinks') };
+  const answer = { ...Object.fromEntries(data), id: responseId, guest: name, drinks: data.getAll('drinks') };
+  submit.disabled = true;
+  status.textContent = 'Отправляем ответ…';
   try {
-    localStorage.setItem(key, JSON.stringify(answer));
-    status.textContent = 'Спасибо! Ваш ответ сохранён в этом браузере.';
+    localStorage.setItem(responseKey, responseId);
   } catch {
-    status.textContent = 'Браузер не смог сохранить ответ. Проверьте настройки хранения данных и попробуйте снова.';
+    // Keep the response ID in memory for retries on this page.
+  }
+  try {
+    const response = await fetch(sheetEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(answer),
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!response.ok || (await response.json()).ok !== true) throw new Error('Unconfirmed response');
+    status.textContent = 'Спасибо! Ваш ответ отправлен.';
+    try {
+      localStorage.setItem(key, JSON.stringify(answer));
+    } catch {
+      // The response was already saved in the spreadsheet.
+    }
+  } catch {
+    status.textContent = 'Не удалось подтвердить отправку. Попробуйте ещё раз.';
+  } finally {
+    submit.disabled = false;
   }
 });
 
