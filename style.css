@@ -30,7 +30,7 @@ a{color:inherit}
   place-items:center;
   min-height:clamp(650px,100svh,920px);
   padding:clamp(125px,21vw,195px) clamp(36px,17%,132px) clamp(44px,8vw,94px);
-  background:#f7f3ef url("assets/folk-cover.jpg") center/100% 100% no-repeat;
+  background:#f7f3ef url("assets/folk-cover.webp") center/100% 100% no-repeat;
   text-align:center;
 }
 .hero-text{width:100%;margin-inline:auto}
@@ -49,7 +49,7 @@ a{color:inherit}
 .welcome{padding-top:24px;padding-bottom:20px}
 .welcome h2{font-size:clamp(2.7rem,9vw,4.65rem)}
 .bird-pair{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 auto 12px;max-width:550px}
-.bird-pair i{display:block;width:min(34vw,178px);aspect-ratio:1;background:url("assets/rooster.png") center/contain no-repeat}
+.bird-pair i{display:block;width:min(34vw,178px);aspect-ratio:1;background:url("assets/rooster.webp") center/contain no-repeat}
 .bird-pair i+i{transform:scaleX(-1)}
 .schedule{padding-top:28px}
 .timeline{display:grid;gap:15px;margin:25px auto;padding:0;max-width:475px;list-style:none;text-align:center}
@@ -72,7 +72,7 @@ address{font-style:normal}
 .story h2::before,.story h2::after{content:"";position:absolute;top:50%;width:clamp(35px,12vw,75px);aspect-ratio:68/104;background:url("assets/embroidered-heart-tall.svg") center/contain no-repeat}
 .story h2::before{right:100%;transform:translate(-20%,-50%)}
 .story h2::after{left:100%;transform:translate(20%,-50%)}
-.feast-banner{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(350px,75vw,590px);padding:40px 12%;text-align:center;color:var(--cream);background:linear-gradient(#2e190d69,#2e190dbc),url("assets/banquet.jpg") center 57%/cover #604637}
+.feast-banner{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(350px,75vw,590px);padding:40px 12%;text-align:center;color:var(--cream);background:linear-gradient(#2e190d69,#2e190dbc),url("assets/banquet.webp") center 57%/cover #604637}
 .feast-banner::before{content:"";position:absolute;inset:0 0 auto;height:clamp(24px,5vw,38px);background:var(--border) left bottom/auto 100% repeat-x}
 .feast-banner h2,.memory h2{color:inherit}
 .feast-banner p{margin:18px auto 0;max-width:415px;font:520 clamp(1.22rem,4.5vw,1.65rem)/1.45 var(--display);text-transform:uppercase}
@@ -82,7 +82,7 @@ address{font-style:normal}
 .love{width:100%;margin-inline:auto}
 .love figcaption{font:clamp(3.6rem,16vw,8.6rem)/1 var(--decor);letter-spacing:-.03em;text-transform:uppercase;color:#2d2624d9;text-align:center;padding:0 6px 6px}
 .love-photo{position:relative;overflow:hidden;aspect-ratio:534/281;background:#d6d0c9}
-.love-photo img{position:absolute;inset:0 auto auto 0;width:179.775%;max-width:none;height:auto;transform:translate(-19.167%,-59.141%);filter:grayscale(1)}
+.love-photo img{display:block;width:100%;height:auto}
 .calendar-section{padding-inline:0}
 .calendar{position:relative;container-type:inline-size;width:100%;max-width:680px;margin-inline:auto;color:#9a141e}
 .calendar-frame{display:block;width:100%;height:auto}
@@ -99,7 +99,7 @@ address{font-style:normal}
 .memory-inner{max-width:450px;margin:auto}
 .memory-sprigs,.memory-birds{position:absolute;inset:0;pointer-events:none}
 .memory-sprigs{background:var(--sprig) 23% 8%/clamp(18px,5vw,38px) auto no-repeat,var(--sprig) 80% 10%/clamp(18px,4vw,34px) auto no-repeat,var(--sprig) 7% 50%/clamp(15px,4vw,29px) auto no-repeat,var(--sprig) 93% 54%/clamp(15px,4vw,29px) auto no-repeat}
-.memory-birds::before,.memory-birds::after{content:"";position:absolute;bottom:7%;left:3%;width:clamp(51px,14vw,108px);aspect-ratio:1;background:url("assets/crane.png") center/contain no-repeat}
+.memory-birds::before,.memory-birds::after{content:"";position:absolute;bottom:7%;left:3%;width:clamp(51px,14vw,108px);aspect-ratio:1;background:url("assets/crane.webp") center/contain no-repeat}
 .memory-birds::after{left:auto;right:3%;transform:scaleX(-1)}
 .dress{padding-inline:clamp(16px,6%,55px)}
 .dress-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,24px) clamp(6px,2vw,15px);max-width:570px;margin:26px auto 0;padding:0;list-style:none}
@@ -189,7 +189,7 @@ html:has(.envelope-gate[open]) {
   inset: 0;
   background:
     linear-gradient(#f7f0e9d9, #f7f0e9e9) center/cover no-repeat,
-    url("assets/folk-cover.jpg") center/min(100%,760px) 100% no-repeat,
+    url("assets/folk-cover.webp") center/min(100%,760px) 100% no-repeat,
     #f7f0e9;
 }
 
@@ -229,10 +229,11 @@ html:has(.envelope-gate[open]) {
   position: relative;
   isolation: isolate;
   width: 100%;
-  --envelope-surface: url("assets/envelope-painted.png") 49% 51%/107.56% 119.64% no-repeat;
+  --envelope-surface: url("assets/envelope-painted.webp") 49% 51%/107.56% 119.64% no-repeat;
   aspect-ratio: 1190/713;
   perspective: 1300px;
-  filter: drop-shadow(0 15px 19px #532e252d);
+  border-radius: 5px;
+  box-shadow: 0 15px 32px #532e252d;
 }
 
 .envelope-base,
@@ -296,13 +297,13 @@ html:has(.envelope-gate[open]) {
 }
 
 .is-opening::before {
-  animation: envelope-exit .67s ease 1.12s both;
+  animation: envelope-exit .51s ease .86s both;
 }
 
 .is-opening .envelope-open {
   cursor: default;
   pointer-events: none;
-  animation: envelope-exit .38s ease .99s both;
+  animation: envelope-exit .29s ease .76s both;
 }
 
 .flight-paper {
@@ -329,11 +330,11 @@ html:has(.envelope-gate[open]) {
   display: block;
   background: linear-gradient(153deg, #f8eaca, #ead8b4);
   box-shadow: inset 0 0 22px #a5794d28;
-  animation: folk-paper-tone .59s ease 1.12s both;
+  animation: folk-paper-tone .45s ease .86s both;
 }
 
 .hero-flight .hero-text {
-  animation: cover-text-in .66s ease 1.1s both;
+  animation: cover-text-in .51s ease .84s both;
 }
 
 @keyframes folk-paper-tone {
@@ -347,12 +348,12 @@ html:has(.envelope-gate[open]) {
 }
 
 .is-opening .envelope-flap {
-  animation: envelope-unfold .52s cubic-bezier(.27,.61,.41,1) .04s both;
+  animation: envelope-unfold .4s cubic-bezier(.27,.61,.41,1) .03s both;
 }
 
 .is-opening .envelope-cover,
 .is-opening .envelope-action {
-  animation: envelope-exit .23s ease both;
+  animation: envelope-exit .18s ease both;
 }
 
 @keyframes envelope-unfold {

@@ -206,7 +206,7 @@ if ((!location.hash || location.hash === '#top') && typeof envelope.showModal ==
       { offset: 0.55, transform: `translate(${left}px, ${riseTo}px) scale(${scale})`,
         clipPath: foldedPaper, easing: 'cubic-bezier(.33,.1,.23,1)' },
       { offset: 1, transform: 'translate(0, 0) scale(1)', clipPath: fullPaper },
-    ], { duration: 1880, fill: 'both' });
+    ], { duration: 1450, fill: 'both' });
 
     function landCover() {
       if (!cover.classList.contains('hero-flight')) return;
@@ -220,7 +220,7 @@ if ((!location.hash || location.hash === '#top') && typeof envelope.showModal ==
       finishOpening();
     }
 
-    const fallback = setTimeout(landCover, 2300);
+    const fallback = setTimeout(landCover, 1800);
     flight.finished.then(landCover, landCover);
   }
 
