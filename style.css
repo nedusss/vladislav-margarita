@@ -109,6 +109,34 @@ address{font-style:normal}
 .dress-inspiration img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 36%;padding:5px;border:1px solid var(--line);background:var(--paper)}
 .dress-inspiration figcaption{margin-top:12px;font-size:.94em}
 .dress h3{margin-top:31px}
+.second-day{
+  max-width:570px;
+  margin:clamp(28px,6vw,46px) auto 0;
+  padding:clamp(29px,6vw,48px) clamp(20px,7vw,50px);
+  border:1px solid var(--dark);
+  border-radius:12px;
+  color:var(--cream);
+  background:var(--pattern),var(--dark);
+  outline:1px solid #fff3d878;
+  outline-offset:-7px;
+}
+.second-day h3{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(8px,2.5vw,19px);
+  margin:0;
+  color:inherit;
+  font-size:clamp(1.7rem,6.5vw,2.65rem);
+}
+.second-day h3::before,.second-day h3::after{
+  content:"";
+  flex:0 0 clamp(14px,4vw,25px);
+  aspect-ratio:40/56;
+  background:var(--sprig) center/contain no-repeat;
+}
+.second-day h3::after{transform:scaleX(-1)}
+.second-day p{margin:clamp(13px,3vw,20px) auto 0}
 .rsvp{padding-top:15px}
 .rsvp-intro .button{margin-top:25px;width:min(100%,530px);gap:10px}
 form{margin:28px auto 0;max-width:540px;text-align:left;background:#fff9efbc;padding:clamp(13px,4vw,30px);border:1px solid var(--line);border-radius:16px;font:1rem/1.48 var(--serif)}
